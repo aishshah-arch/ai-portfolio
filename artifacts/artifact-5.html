@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artifact 5 | Aishwarya Shah</title>
+  <title>Validating a Medical Screening Model | Aishwarya Shah</title>
+  <meta name="description" content="A Python notebook that validates a cancer screening model step by step, from leak-free data splits to a monitoring plan, created for AIML 500.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -24,13 +25,13 @@
 <main class="wrap">
   <div class="artifact-head">
     <p class="eyebrow">Artifact 5</p>
-    <!-- TITLE: replace with the artifact title -->
-    <h1>Artifact 5 Title</h1>
-    <p class="meta">AIML 500: Machine Learning Fundamentals &nbsp;|&nbsp; Indiana Wesleyan University &nbsp;|&nbsp; [Month Year]</p>
+    <h1>Validating a Medical Screening Model: Accuracy Is Not Enough</h1>
+    <p class="meta">AIML 500: Machine Learning Fundamentals &nbsp;|&nbsp; Indiana Wesleyan University &nbsp;|&nbsp; December 2026</p>
     <a class="back" href="../index.html#artifacts">&larr; All artifacts</a>
   </div>
   <div class="artifact-body">
     <nav class="toc">
+      <a href="#summary">Summary</a>
       <a href="#visual">Artifact Visual</a>
       <a href="#introduction">Introduction</a>
       <a href="#description">Description</a>
@@ -40,53 +41,133 @@
       <a href="#value-proposition">Value Proposition</a>
       <a href="#unique-value">Unique Value</a>
       <a href="#relevance">Relevance</a>
+      <a href="#takeaway">Key Takeaway</a>
       <a href="#references">References</a>
     </nav>
     <div>
+      <section id="summary" class="summary">
+        <h2>Summary</h2>
+        <p>A working Python notebook that builds a small cancer screening model and validates it the way a real medical AI system should be validated: clean data splits, a model chosen for explainability, a decision threshold set by the cost of a missed cancer, a stability check across 20 runs, and a plan for monitoring after launch.</p>
+      </section>
+
       <section id="visual">
         <h2>Artifact Visual</h2>
         <div class="deliverable">
-          <div class="placeholder"><strong>Add the deliverable here.</strong> The actual work comes first: a screenshot, embed, live link, or downloadable file. A description alone does not count.</div>
-          <!-- Example image: <img src="assets/artifact-5-screenshot.png" alt="Describe the screenshot"> -->
-          <!-- Example download: <a class="btn primary" href="assets/artifact-5.pdf" download>Download (PDF)</a> -->
-          <!-- Example code link: <a class="btn ghost" href="https://github.com/aishshah-arch/REPO" target="_blank" rel="noopener">View code on GitHub</a> -->
+          <img src="assets/artifact-5-threshold.png" alt="Line chart of recall and precision across decision thresholds. Lowering the threshold from the default 0.5 to a screening threshold of about 0.26 raises recall while precision falls slightly.">
+          <p class="meta" style="margin-top:8px">Choosing the threshold: lowering it from the default 0.5 catches more cancers at the cost of a few more false alarms.</p>
+          <img src="assets/artifact-5-confusion.png" alt="Two confusion matrices for 114 test patients. At the default threshold the model misses 4 cancers with no false alarms; at the screening threshold it misses 2 cancers with 1 false alarm.">
+          <p class="meta" style="margin-top:8px">On 114 test patients, the screening threshold cut missed cancers from 4 to 2, with one extra false alarm.</p>
+          <img src="assets/artifact-5-stability.png" alt="Box plots of recall and precision across 20 random data splits. Recall stays between 0.93 and 1.0; precision varies much more widely.">
+          <p class="meta" style="margin-top:8px">Repeating the whole process on 20 random splits shows recall holds up, while precision swings much more than one test score suggests.</p>
+          <div class="btn-row" style="margin-top:16px">
+            <a class="btn primary" href="../projects/screening-validation/screening_model_validation.html">Read the notebook</a>
+            <a class="btn" href="https://github.com/aishshah-arch/ai-portfolio/blob/main/projects/screening-validation/screening_model_validation.ipynb">View the code on GitHub</a>
+          </div>
+          <div class="flow" aria-label="Validation steps">
+            <span>Split without leakage</span><i>&rarr;</i>
+            <span>Choose a model</span><i>&rarr;</i>
+            <span>Set the threshold</span><i>&rarr;</i>
+            <span>Test once</span><i>&rarr;</i>
+            <span>Check stability</span><i>&rarr;</i>
+            <span>Monitor</span>
+          </div>
         </div>
       </section>
+
       <section id="introduction">
         <h2>Introduction</h2>
-        <div class="placeholder"><strong>To be added.</strong> Two or three sentences telling the reader what this artifact is and why it matters to them.</div>
+        <p>In my Workshop 5 report, I studied Google's deep learning system for diabetic retinopathy screening. It matched eye specialists in the lab (Gulshan et al., 2016), yet in clinics in Thailand it rejected many images and slowed nurses down (Beede et al., 2020). The lesson was that a high accuracy score is the start of validation, not the end.</p>
+        <p>This artifact turns that lesson into working code. My earlier artifacts show how I build an AI tool, research AI's history, explain how models learn, and prepare data responsibly. This one shows the step that comes next: proving that a model is ready to be trusted with real decisions.</p>
       </section>
+
       <section id="description">
         <h2>Description</h2>
-        <div class="placeholder"><strong>To be added.</strong> What the artifact is in more detail: its format, contents, and key features.</div>
+        <p>The artifact is a Jupyter notebook, published as a readable web page and as code on GitHub. It uses the Breast Cancer Wisconsin dataset, a public teaching dataset of 569 tumor samples described by 30 image measurements, and walks through six steps:</p>
+        <ol class="steps">
+          <li><strong>Split before anything else.</strong> Training, validation, and test sets are separated first, and scaling happens inside a pipeline so no test information leaks into training.</li>
+          <li><strong>Choose an explainable model.</strong> Logistic regression and a random forest score almost the same, so I chose logistic regression because a clinician can see which measurements drove each prediction.</li>
+          <li><strong>Set the threshold by the cost of each error.</strong> A missed cancer is far worse than a false alarm, so the threshold is set on the validation set to catch at least 98% of malignant cases.</li>
+          <li><strong>Test once.</strong> The untouched test set is used only at the end, comparing the default and screening thresholds.</li>
+          <li><strong>Check stability.</strong> The entire process is repeated on 20 random splits to show how much the results move.</li>
+          <li><strong>Plan for after launch.</strong> The notebook closes with its limits (no demographic data, one source from one era) and a monitoring plan.</li>
+        </ol>
+        <h3>Key terms in plain language</h3>
+        <dl class="terms">
+          <div><dt>Recall (sensitivity)</dt><dd>Of all the people who truly have cancer, the share the model flags. In screening, this is the number to protect.</dd></div>
+          <div><dt>Precision</dt><dd>Of all the people the model flags, the share who truly have cancer. Low precision means more false alarms.</dd></div>
+          <div><dt>Threshold</dt><dd>The probability above which the model says "malignant." The usual default is 0.5, but it can be moved.</dd></div>
+          <div><dt>Data leakage</dt><dd>When information from the test data sneaks into training, making a model look better than it really is.</dd></div>
+          <div><dt>Cross-validation</dt><dd>Training and testing a model several times on different slices of the training data to get a fairer comparison.</dd></div>
+          <div><dt>ROC AUC</dt><dd>A score from 0.5 (guessing) to 1.0 (perfect) for how well the model ranks sick patients above healthy ones.</dd></div>
+          <div><dt>Model drift</dt><dd>When a model's performance slips after launch because the real-world data changes.</dd></div>
+        </dl>
       </section>
+
       <section id="objective">
         <h2>Objective</h2>
-        <div class="placeholder"><strong>To be added.</strong> Why you created it. What business problem or audience need does it solve?</div>
+        <p>This artifact grows out of the Workshop 5 Model Validation and Verification assignment in AIML 500: Machine Learning Fundamentals, where I analyzed how a medical AI system was validated and where that validation fell short. The objective was to show that I can put the same validation thinking into practice: write the code, make the judgment calls that a metric alone cannot make, and explain each one so that a non-technical reader can follow along.</p>
       </section>
+
       <section id="process">
         <h2>Process</h2>
-        <div class="placeholder"><strong>To be added.</strong> Your step-by-step approach: research, design choices, iterations, and testing.</div>
+        <ol class="steps">
+          <li><strong>Choosing the dataset.</strong> I wanted a medical screening problem like the retinopathy case, but with data that is public and small enough to run anywhere. The Breast Cancer Wisconsin dataset fit, and I flipped its labels so that "1" means the case we must not miss.</li>
+          <li><strong>Designing the validation before coding.</strong> I decided the split, the 98% recall target, and the stability check in advance, so the results could not steer the method.</li>
+          <li><strong>Building and running the notebook.</strong> I wrote each step with a short explanation above the code and checked that every number in the text matched the output.</li>
+          <li><strong>Writing for two audiences.</strong> The notebook is the evidence for technical readers; this page explains the decisions for everyone else.</li>
+        </ol>
+        <h3>Feedback that shaped the final version</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feedback</th><th>What I changed</th></tr></thead>
+            <tbody>
+              <tr><td>Workshop 5 peer reviewers said my artifact pages used technical terms without defining them.</td><td>Added a "Key terms in plain language" list to this page and short explanations above each step in the notebook.</td></tr>
+              <tr><td>Reviewers asked for a summary at the start and clear key takeaways at the end.</td><td>Opened this page with a summary and closed it with a key takeaway, and did the same on Artifacts 1 to 4.</td></tr>
+              <tr><td>My Workshop 5 report argued that one strong test score is not enough evidence for deployment.</td><td>Added the 20-split stability check and the monitoring plan so the notebook practices what the report recommended.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
+
       <section id="tools">
         <h2>Tools and Technologies Used</h2>
-        <div class="placeholder"><strong>To be added.</strong> Be specific: Python version, libraries (for example scikit-learn 1.5), platforms, datasets, and any generative AI tools used (for example ChatGPT, Claude).</div>
+        <ul>
+          <li><strong>Python and Jupyter</strong>: the notebook, run from top to bottom so every result is reproducible.</li>
+          <li><strong>scikit-learn</strong>: the dataset, the data splits, the pipeline, both models, cross-validation, and the evaluation metrics.</li>
+          <li><strong>pandas and matplotlib</strong>: tables and the four charts.</li>
+          <li><strong>GitHub and GitHub Pages</strong>: host the notebook code and the readable version.</li>
+          <li><strong>Claude</strong> (Anthropic): helped write and debug the notebook and this page. I chose the dataset, the validation design, the 98% recall target, and the monitoring plan, and reviewed every result.</li>
+        </ul>
       </section>
+
       <section id="value-proposition">
         <h2>Value Proposition</h2>
-        <div class="placeholder"><strong>To be added.</strong> What this artifact does for the reader, not what it shows about you. State a concrete, ideally measurable benefit. Example: "This guide helps compliance analysts run a model bias check in under 10 minutes without writing code."</div>
+        <p class="vp-statement">Before you trust a model with decisions about people, this notebook shows the six checks that separate "it scored well once" from "it is ready to use," and the judgment calls each one requires.</p>
+        <p>For managers and clinical or business leaders, it shows which questions to ask a data team before approving a model. For analysts and new practitioners, it is a reusable template for validating any classifier where one kind of mistake costs more than the other.</p>
       </section>
+
       <section id="unique-value">
         <h2>Unique Value</h2>
-        <div class="placeholder"><strong>To be added.</strong> What makes your version different: your financial services background, explainability focus, or a distinctive approach.</div>
+        <p>Most beginner machine learning notebooks stop at an accuracy score. This one treats the score as the beginning. It shows that the default threshold of 0.5 missed twice as many cancers as a threshold chosen for screening, that a single test result can hide a wide swing in precision, and that a model with no demographic data cannot yet be called fair. It also connects a real case study, the retinopathy system, to code anyone can run, which is the link between research and practice I want to bring to every project.</p>
       </section>
+
       <section id="relevance">
         <h2>Relevance</h2>
-        <div class="placeholder"><strong>To be added.</strong> How it connects to real-world AI/ML practice, current industry needs, and where the field is heading.</div>
+        <p>As AI moves into health care, lending, and hiring, organizations are expected to show evidence that their models are valid and reliable, not just accurate. The NIST AI Risk Management Framework names "valid and reliable" as a core trait of trustworthy AI and calls for ongoing monitoring after deployment (National Institute of Standards and Technology [NIST], 2023), and model cards give teams a standard way to report a model's limits (Mitchell et al., 2019). This artifact shows I can do that work, which is where I want my career as an AI engineer to focus.</p>
       </section>
+
+      <section id="takeaway" class="takeaway">
+        <h2>Key takeaway</h2>
+        <p>A model is not ready because it scored well once. It is ready when the threshold reflects the real cost of each mistake, the results hold up across repeated tests, its limits are written down, and someone is watching it after launch.</p>
+      </section>
+
       <section id="references">
         <h2>References</h2>
-        <div class="placeholder"><strong>To be added.</strong> APA 7 references for any sources, datasets, or tools cited. Write "None" if not applicable.</div>
+        <p>Beede, E., Baylor, E., Hersch, F., Iurchenko, A., Wilcox, L., Ruamviboonsuk, P., &amp; Vardoulakis, L. M. (2020). A human-centered evaluation of a deep learning system deployed in clinics for the detection of diabetic retinopathy. In <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em> (pp. 1&ndash;12). Association for Computing Machinery. https://doi.org/10.1145/3313831.3376718</p>
+        <p>Gulshan, V., Peng, L., Coram, M., Stumpe, M. C., Wu, D., Narayanaswamy, A., Venugopalan, S., Widner, K., Madams, T., Cuadros, J., Kim, R., Raman, R., Nelson, P. C., Mega, J. L., &amp; Webster, D. R. (2016). Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs. <em>JAMA, 316</em>(22), 2402&ndash;2410. https://doi.org/10.1001/jama.2016.17216</p>
+        <p>Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., &amp; Gebru, T. (2019). Model cards for model reporting. In <em>Proceedings of the Conference on Fairness, Accountability, and Transparency</em> (pp. 220&ndash;229). Association for Computing Machinery. https://doi.org/10.1145/3287560.3287596</p>
+        <p>National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em> (NIST AI 100-1). U.S. Department of Commerce. https://doi.org/10.6028/NIST.AI.100-1</p>
+        <p>Wolberg, W., Mangasarian, O., Street, N., &amp; Street, W. (1995). <em>Breast cancer Wisconsin (diagnostic)</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B</p>
       </section>
     </div>
   </div>

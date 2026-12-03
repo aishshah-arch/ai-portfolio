@@ -224,3 +224,18 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14.5px; font-fami
   .toc a { padding: 3px 0; border-left: 0; margin: 0; }
   .artifact-body th, .artifact-body td { padding: 8px 6px; font-size: 15px; }
 }
+
+/* ---------- Reader aids (added after Workshop 5 peer feedback) ---------- */
+:root { --rose: #b8475a; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--saffron); border-radius: 8px; padding: 16px 20px; margin: 0 0 8px; }
+.summary h2 { font-size: 18px; margin: 0 0 6px; }
+.summary p { margin: 0; font-size: 17.5px; }
+.takeaway { background: var(--ink); color: #eef0f8; border-radius: 12px; padding: 22px 24px; margin: 8px 0 0; }
+.takeaway h2 { color: #fff; font-size: 20px; margin: 0 0 8px; }
+.takeaway p { margin: 0; font-size: 18px; }
+.terms { margin: 10px 0 0; display: grid; gap: 10px; font-size: 17px; }
+.terms div { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.terms dt { font-family: var(--ui); font-weight: 600; display: inline; }
+.terms dt::after { content: ": "; }
+.terms dd { display: inline; margin: 0; }
+.howto { font-family: var(--ui); font-size: 15px; background: color-mix(in srgb, var(--saffron) 12%, transparent); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; color: var(--ink); }

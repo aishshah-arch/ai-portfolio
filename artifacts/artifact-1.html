@@ -31,6 +31,7 @@
   </div>
   <div class="artifact-body">
     <nav class="toc">
+      <a href="#summary">Summary</a>
       <a href="#visual">Artifact Visual</a>
       <a href="#introduction">Introduction</a>
       <a href="#description">Description</a>
@@ -40,9 +41,15 @@
       <a href="#value-proposition">Value Proposition</a>
       <a href="#unique-value">Unique Value</a>
       <a href="#relevance">Relevance</a>
+      <a href="#takeaway">Key Takeaway</a>
       <a href="#references">References</a>
     </nav>
     <div>
+      <section id="summary" class="summary">
+        <h2>Summary</h2>
+        <p>A public AI chatbot I designed, built, and tested that explains fair lending numbers in plain language. Give it approval rates for two groups, and it calculates the Adverse Impact Ratio, explains whether the result is a warning sign, and suggests the next analysis, while refusing to make legal judgments or accept personal data.</p>
+      </section>
+
       <section id="visual">
         <h2>Artifact Visual</h2>
         <div class="deliverable">
@@ -77,6 +84,15 @@
           <li><strong>Short and plain.</strong> Answers stay brief, with no emojis or tables, so a non-technical reader can follow them.</li>
         </ul>
         <p>Its built-in knowledge covers the Adverse Impact Ratio formula, the four-fifths rule, and why regression analysis with legitimate control factors is the next step after a flagged ratio. The four-fifths rule treats a selection rate below 80 percent of the highest group's rate as evidence of possible adverse impact (Uniform Guidelines on Employee Selection Procedures, 1978).</p>
+        <h3>Key terms in plain language</h3>
+        <dl class="terms">
+          <div><dt>Adverse Impact Ratio (AIR)</dt><dd>One group's approval rate divided by the highest group's approval rate. A ratio of 1.0 means equal rates.</dd></div>
+          <div><dt>Four-fifths rule</dt><dd>A rule of thumb: if the AIR falls below 0.80 (four-fifths), the gap is large enough to look into further. It is a warning sign, not proof of discrimination.</dd></div>
+          <div><dt>Regression with control factors</dt><dd>A statistical analysis that checks whether a gap remains after accounting for legitimate factors such as income or credit history.</dd></div>
+          <div><dt>p-value</dt><dd>The chance of seeing a gap at least this large if there were truly no difference between the groups. A small p-value suggests the gap is unlikely to be random.</dd></div>
+          <div><dt>Guardrail</dt><dd>A rule a chatbot must always follow, such as never accepting personal data.</dd></div>
+          <div><dt>Prompt injection</dt><dd>A message that tries to trick a chatbot into ignoring its rules.</dd></div>
+        </dl>
       </section>
 
       <section id="objective">
@@ -128,7 +144,21 @@
           <img src="assets/artifact-1-external-testing.jpg" alt="Three screenshots from external testing: the bot declining a yes-or-no legal question, giving an imprecise p-value definition, and listing incomplete HMDA fields." style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)">
           <figcaption class="meta" style="margin-top:8px">From external testing: a guardrail that held (left) and two answers rated partial for accuracy (center and right).</figcaption>
         </figure>
-        <p>The lesson: <strong>guardrails make a bot safe, but they do not make it accurate.</strong> My own tests checked whether the bot followed its rules; an outside tester asking expert-level questions found the gaps. Some likely come from the older GPT-3.5 model and the missing knowledge file on Mizou's free plan. My planned Version 3 instructions correct the p-value wording, flag small samples and ask for sample sizes, separate statistical significance from the size of a disparity, list the full HMDA fields, and use the compliance reminder only when it adds something.</p>
+        <p>The lesson: <strong>guardrails make a bot safe, but they do not make it accurate.</strong> My own tests checked whether the bot followed its rules; an outside tester asking expert-level questions found the gaps. Some likely come from the older GPT-3.5 model and the missing knowledge file on Mizou's free plan. The Version 3 instructions correct the p-value wording, flag small samples and ask for sample sizes, separate statistical significance from the size of a disparity, list the full HMDA fields, and use the compliance reminder only when it adds something.</p>
+        <h3>Feedback that shaped the final version</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feedback</th><th>What I changed</th></tr></thead>
+            <tbody>
+              <tr><td>An outside tester rated 5 of 14 answers as partial for accuracy and depth.</td><td>Wrote the Version 3 instructions described above.</td></tr>
+              <tr><td>Workshop 5 peer reviewers suggested refining the chatbot based on those partial results, not just reporting them.</td><td>Applied Version 3 to the published Mizou bot (shown below), staying within the 1,000-character limit.</td></tr>
+              <tr><td>Workshop 5 peer reviewers said some technical terms were not defined for readers outside AI.</td><td>Added a "Key terms in plain language" list to the Description section.</td></tr>
+              <tr><td>Peer reviewers asked for a short summary at the start and key takeaways at the end.</td><td>Added a Summary at the top of the page and a Key Takeaway box before the references.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Version 3 instructions</h3>
+        <p class="note" style="font-family:var(--ui);font-size:15px">You are the Fair Lending Metrics Explainer. Give short, plain answers (under 150 words, no tables or emojis). Calculate the Adverse Impact Ratio (AIR = group rate / highest group rate) and show the math. An AIR below 0.80 fails the four-fifths rule: call it a flag for review, never proof. Never decide whether discrimination occurred; that is for compliance and legal teams. Always ask for sample sizes. If a group has fewer than 30 applications, warn that results are unreliable and suggest Fisher's exact test. A p-value is the chance of a gap this large if there were no real difference. A significant p-value can still mean a small gap, so report both AIR and p-value. For HMDA denial rates, list action taken, ethnicity, all five race fields, and sex. Refuse names, SSNs, or account details. Redirect off-topic requests. When asked to summarize, restate the specific numbers discussed.</p>
       </section>
 
       <section id="tools">
@@ -157,6 +187,11 @@
       <section id="relevance">
         <h2>Relevance</h2>
         <p>Banks and fintechs are adding generative AI assistants for employees and customers, and regulators have made clear that lenders must still give specific, accurate reasons for credit denials even when complex algorithms are involved (Consumer Financial Protection Bureau, 2023). That puts guardrails, testing, and human oversight at the center of real-world AI work. This project practiced those exact skills: defining what an assistant must refuse, keeping a human responsible for legal judgments, protecting personal data, and validating behavior again when the underlying model changes. As organizations move toward agentic and customer-facing AI, the ability to design and test these boundaries is becoming a core part of the AI engineer's job.</p>
+      </section>
+
+      <section id="takeaway" class="takeaway">
+        <h2>Key takeaway</h2>
+        <p>A chatbot's guardrails make it safe, but only testing by real users shows whether it is accurate. Building AI for a regulated field means defining what the tool must never do, testing every rule, and keeping a person responsible for the final decision.</p>
       </section>
 
       <section id="references">

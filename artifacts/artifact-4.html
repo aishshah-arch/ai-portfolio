@@ -31,6 +31,7 @@
   </div>
   <div class="artifact-body">
     <nav class="toc">
+      <a href="#summary">Summary</a>
       <a href="#visual">Artifact Visual</a>
       <a href="#introduction">Introduction</a>
       <a href="#description">Description</a>
@@ -40,9 +41,15 @@
       <a href="#value-proposition">Value Proposition</a>
       <a href="#unique-value">Unique Value</a>
       <a href="#relevance">Relevance</a>
+      <a href="#takeaway">Key Takeaway</a>
       <a href="#references">References</a>
     </nav>
     <div>
+      <section id="summary" class="summary">
+        <h2>Summary</h2>
+        <p>An interactive playbook that walks through three data challenges that can sink an AI project: cleaning data without erasing people, scaling a model without carrying old bias forward, and sharing sensitive data without exposing patients. It ends with a 12-question checklist readers can use on their own projects.</p>
+      </section>
+
       <section id="visual">
         <h2>Artifact Visual</h2>
         <div class="deliverable">
@@ -79,6 +86,15 @@
           <li><strong>Sharing without exposing patients.</strong> Two hospitals collaborate through federated learning. A privacy noise slider shows the tradeoff: stronger protection for patients, but much weaker detection of rare conditions.</li>
           <li><strong>The Data Readiness Checklist.</strong> Twelve questions grouped into "before you train," "before you scale," and "before you share" that readers can tick off for their own projects.</li>
         </ul>
+        <h3>Key terms in plain language</h3>
+        <dl class="terms">
+          <div><dt>Data cleaning</dt><dd>Fixing or removing errors, duplicates, and spam before training a model.</dd></div>
+          <div><dt>Data leakage</dt><dd>When test data sneaks into training, making a model look more accurate than it is.</dd></div>
+          <div><dt>Label</dt><dd>The answer a model learns to predict. If past decisions were biased, the label carries that bias.</dd></div>
+          <div><dt>Four-fifths rule</dt><dd>A common fairness check: each group's selection rate should be at least 80% of the highest group's rate.</dd></div>
+          <div><dt>Federated learning</dt><dd>Training a shared model at each organization so the raw data never leaves its home; only model updates are shared.</dd></div>
+          <div><dt>Differential privacy</dt><dd>Adding careful mathematical noise so the model reveals very little about any one person, at some cost to accuracy.</dd></div>
+        </dl>
       </section>
 
       <section id="objective">
@@ -101,6 +117,9 @@
             <tbody>
               <tr><td>When asked how I would check that cleaning improved the data, I first suggested testing on new datasets. The coach pointed out a more direct check: comparing the data before and after cleaning to see whether a group was removed.</td><td>Built Challenge 1 around exactly that comparison, with "before" and "after" bars that show when a cleaning rule erases a group of customers.</td></tr>
               <tr><td>I initially claimed differential privacy means no patient record can "ever" be reverse-engineered. The coach asked what heavy privacy noise would do to detecting a rare disease.</td><td>Built Challenge 3's privacy slider to show the tradeoff, and wrote the page to say that privacy techniques reduce risk rather than remove it.</td></tr>
+              <tr><td>Workshop 5 peer reviewers said some technical terms were not defined for readers outside AI.</td><td>Added a "Key terms in plain language" list to the Description section.</td></tr>
+              <tr><td>Peer reviewers suggested a short "how to use" guide for the interactive page.</td><td>Added a "How to use this page" note under the title of the interactive playbook.</td></tr>
+              <tr><td>Peer reviewers asked for a short summary at the start and key takeaways at the end.</td><td>Added a Summary at the top of the page and a Key Takeaway box before the references.</td></tr>
             </tbody>
           </table>
         </div>
@@ -130,6 +149,11 @@
       <section id="relevance">
         <h2>Relevance</h2>
         <p>As organizations move AI from pilots into everyday decisions about customers, job applicants, and patients, data problems become people problems. The NIST framework stresses that managing AI bias requires attention to human and systemic factors, not only technical fixes (Schwartz et al., 2022). This playbook reflects how I want to work as an AI engineer: asking whose data is missing, what a label really measures, and what each safeguard costs, before a model reaches the people it affects.</p>
+      </section>
+
+      <section id="takeaway" class="takeaway">
+        <h2>Key takeaway</h2>
+        <p>The step that looks most responsible on the surface can still hurt the people a model most needs to serve. Before training, scaling, or sharing, ask whose data is missing, what the label really measures, and what each safeguard costs.</p>
       </section>
 
       <section id="references">

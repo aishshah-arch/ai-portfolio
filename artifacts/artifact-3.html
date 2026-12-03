@@ -31,6 +31,7 @@
   </div>
   <div class="artifact-body">
     <nav class="toc">
+      <a href="#summary">Summary</a>
       <a href="#visual">Artifact Visual</a>
       <a href="#introduction">Introduction</a>
       <a href="#description">Description</a>
@@ -40,9 +41,15 @@
       <a href="#value-proposition">Value Proposition</a>
       <a href="#unique-value">Unique Value</a>
       <a href="#relevance">Relevance</a>
+      <a href="#takeaway">Key Takeaway</a>
       <a href="#references">References</a>
     </nav>
     <div>
+      <section id="summary" class="summary">
+        <h2>Summary</h2>
+        <p>An interactive, no-math explainer that teaches how a neural network learns, using one analogy: learning to recognize a cat. Visitors send a photo through the network, adjust its "volume knobs," train a real tiny network on seven animals, and then test it on animals it has never seen.</p>
+      </section>
+
       <section id="visual">
         <h2>Artifact Visual</h2>
         <div class="deliverable">
@@ -80,6 +87,16 @@
           <li><strong>Why it matters.</strong> Real-world uses (face unlock, medical imaging, voice assistants, generated images) connect the idea to CNNs, RNNs, and GANs, along with an honest note about the "black box" problem.</li>
         </ul>
         <p>The page ends with a quick-check question that readers can answer before revealing the explanation.</p>
+        <h3>Key terms in plain language</h3>
+        <dl class="terms">
+          <div><dt>Neuron</dt><dd>A small unit that looks for one clue, such as whiskers, and passes a signal forward.</dd></div>
+          <div><dt>Layer</dt><dd>A group of neurons working at the same stage. Hidden layers sit between the input and the final answer.</dd></div>
+          <div><dt>Weight</dt><dd>How much a clue counts toward the answer, like a volume knob.</dd></div>
+          <div><dt>Activation threshold</dt><dd>The point a signal must pass before a neuron "fires," like a doorbell that rings only when pressed hard enough.</dd></div>
+          <div><dt>Backpropagation</dt><dd>Working backward from a mistake to find how much each weight contributed to it.</dd></div>
+          <div><dt>Optimizer (gradient descent)</dt><dd>The method that nudges each weight a little in the direction that reduces the mistake.</dd></div>
+          <div><dt>Generalization</dt><dd>How well a model performs on new examples it did not see during training.</dd></div>
+        </dl>
       </section>
 
       <section id="objective">
@@ -105,6 +122,9 @@
               <tr><td>The volume knob analogy for weights and the short steps make the topic approachable and show chunking and progressive disclosure.</td><td>Kept the single analogy and the four-step structure as the backbone of the page.</td></tr>
               <tr><td>Backpropagation calculates how each weight contributed to the error, while an optimizer makes the adjustments.</td><td>Rewrote Step 3 to separate the two: backpropagation finds each knob's share of the mistake, then an optimizer such as gradient descent nudges the knobs.</td></tr>
               <tr><td>For the fox example, use more varied, correctly labeled examples of foxes and cats and test on unseen images, since adding more similar pictures could reinforce existing weaknesses.</td><td>Updated the quick-check answer and added a "Test on animals it has never seen" button, where the trained network mistakes a fennec fox for a cat.</td></tr>
+              <tr><td>Workshop 5 peer reviewers said some technical terms were not defined for readers outside AI.</td><td>Added a "Key terms in plain language" list to the Description section.</td></tr>
+              <tr><td>Peer reviewers suggested a short "how to use" guide for the interactive page.</td><td>Added a "How to use this page" note under the title of the interactive explainer.</td></tr>
+              <tr><td>Peer reviewers asked for a short summary at the start and key takeaways at the end.</td><td>Added a Summary at the top of the page and a Key Takeaway box before the references.</td></tr>
             </tbody>
           </table>
         </div>
@@ -134,6 +154,11 @@
       <section id="relevance">
         <h2>Relevance</h2>
         <p>As AI spreads across industries, more people need a working understanding of how it learns, not just engineers. Clear communication is a core part of leading change with AI: people are more likely to trust and use a technology they understand, and more likely to question it when it matters. This explainer also reflects my goal as an aspiring AI engineer: to build systems that are not only accurate, but understandable to the people who rely on them.</p>
+      </section>
+
+      <section id="takeaway" class="takeaway">
+        <h2>Key takeaway</h2>
+        <p>A neural network learns by making mistakes and adjusting many small weights, not by following rules someone wrote. A perfect score on practice examples is not enough: the real test is how it does on examples it has never seen.</p>
       </section>
 
       <section id="references">
